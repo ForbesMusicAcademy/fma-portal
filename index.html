@@ -4,7 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
 <title>Forbes Music Academy</title>
+<!--
+  portal.forbesmusic.com.au/?t=<PortalToken>
+  Forwards to the family's portal home (Apps Script, portal-scripts in the
+  private workspace, one of its LIVE deployments), so the portal link parents
+  get is a short forbesmusic.com.au one. Without a token it shows the card below.
+  No student data lives here: the token only travels in the family's own
+  link and is passed straight through to the script.
+-->
+<script>
+  (function(){
+    var APP = 'https://script.google.com/macros/s/AKfycbz300hcF1srTeOc5haho_yF4mqySLhDwtzEuRrLc4S3pVx3DrnktDlw114RXuoVgCJu/exec';
+    var q = new URLSearchParams(location.search);
+    var t = q.get('t') || '';
+    if (!/^[A-Za-z0-9-]{8,64}$/.test(t)) return;
+    // Forward rather than embed, same as times/ and enrol/. Any other
+    // parameter (view=snapshot, term=) is passed on as is.
+    q.delete('t');
+    q.set('token', t);
+    location.replace(APP + '?' + q.toString());
+  })();
+</script>
 <style>
   body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center; background:#FFB805; font-family:'Work Sans','Segoe UI',system-ui,sans-serif; color:#1C1C1C; }
   .card { background:#FEFFEC; border-radius:16px; padding:32px 24px; max-width:380px; margin:16px; text-align:center; line-height:1.5; }
