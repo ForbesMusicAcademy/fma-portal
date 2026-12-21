@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Book a free trial or a call · Forbes Music Academy</title>
+<meta property="og:title" content="Book a free trial class · Forbes Music Academy">
+<meta property="og:description" content="Guitar and band classes for kids, teens and adults in Forbes. Pick a time for a free trial class or a quick phone call.">
+<meta property="og:image" content="https://images.squarespace-cdn.com/content/v1/6a33cfe198212b58a6deaf75/a9409f0f-e510-4d9d-82cf-6c42a8f7e9f0/New+Logo+-+TRANSPARENT.png?format=1500w">
+<meta property="og:url" content="https://portal.forbesmusic.com.au/book/">
+<!--
+  portal.forbesmusic.com.au/book/  (Dave, 21 Dec 2026)
+  The public booking link for posts, comments and the bio: anyone can pick a
+  free trial class or a call time, then fill in their details. Forwards to
+  the onboarding wizard's booking page with no token (booking_public.js in
+  the onboarding-scripts project). ?pick=trial or ?pick=call opens straight
+  on that list. No family data lives here.
+-->
+<style>
+  html, body { margin:0; height:100%; background:#FFB805; }
+  .msg { font-family:'Work Sans','Segoe UI',system-ui,sans-serif; color:#1C1C1C; max-width:420px; margin:0 auto; padding:48px 20px; text-align:center; line-height:1.5; }
+</style>
+</head>
+<body>
+<div class="msg">Opening the booking page...</div>
+<script>
+  var APP = 'https://script.google.com/macros/s/AKfycby8RY5VGTG3d0VxhbzLrhBcnuF2N6-VycjzcOIIhTqDqzW_7vKVwPUb_FYqU9976R5_/exec';
+  var pick = new URLSearchParams(location.search).get('pick');
+  // Forward rather than embed (same as enrol/ and times/): an Apps Script page
+  // in an iframe on another domain can render blank with third-party cookies blocked.
+  location.replace(APP + '?view=book' + (pick === 'trial' || pick === 'call' ? '&pick=' + pick : ''));
+</script>
+</body>
+</html>
