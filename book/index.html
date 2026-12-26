@@ -15,7 +15,8 @@
   free trial class or a call time, then fill in their details. Forwards to
   the onboarding wizard's booking page with no token (booking_public.js in
   the onboarding-scripts project). ?pick=trial or ?pick=call opens straight
-  on that list. No family data lives here.
+  on that list. &for=adult (the adult ad, 26 Dec 2026) shows only the adult
+  classes. No family data lives here.
 -->
 <style>
   html, body { margin:0; height:100%; background:#FFB805; }
@@ -26,10 +27,12 @@
 <div class="msg">Opening the booking page...</div>
 <script>
   var APP = 'https://script.google.com/macros/s/AKfycby8RY5VGTG3d0VxhbzLrhBcnuF2N6-VycjzcOIIhTqDqzW_7vKVwPUb_FYqU9976R5_/exec';
-  var pick = new URLSearchParams(location.search).get('pick');
+  var q = new URLSearchParams(location.search);
+  var pick = q.get('pick');
   // Forward rather than embed (same as enrol/ and times/): an Apps Script page
   // in an iframe on another domain can render blank with third-party cookies blocked.
-  location.replace(APP + '?view=book' + (pick === 'trial' || pick === 'call' ? '&pick=' + pick : ''));
+  location.replace(APP + '?view=book' + (pick === 'trial' || pick === 'call' ? '&pick=' + pick : '') +
+    (q.get('for') === 'adult' ? '&for=adult' : ''));
 </script>
 </body>
 </html>
